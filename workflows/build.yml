@@ -1,0 +1,18 @@
+name: Build PSP
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir proyecto
+        run: unzip -o ProfeLite_PSP.zip
+      - name: Compilar con PSPDEV
+        run: docker run --rm -v "$PWD/ProfeLite":/src -w /src pspdev/pspdev make
+      - name: Guardar EBOOT
+        uses: actions/upload-artifact@v4
+        with:
+          name: ProfeLite-EBOOT
+          path: ProfeLite/EBOOT.PBP 
