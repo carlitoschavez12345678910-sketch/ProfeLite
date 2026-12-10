@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descomprimir proyecto
-        run: unzip -o ProfeLite_PSP.zip
+        run: unzip -o ./*zip
       - name: Compilar con PSPDEV
         run: docker run --rm -v "$PWD/ProfeLite":/src -w /src pspdev/pspdev make
       - name: Guardar EBOOT
