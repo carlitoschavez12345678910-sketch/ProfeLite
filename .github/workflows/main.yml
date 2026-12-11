@@ -1,1 +1,10 @@
-
+{
+"name": "Build PSP",
+"on": ["push", "workflow_dispatch"],
+"jobs": {"build": {"runs-on": "ubuntu-latest", "steps": [
+{"uses": "actions/checkout@v4", "with": {"fetch-depth": 0}},
+{"name": "Descomprimir el zip mas reciente", "run": "f=$(git log --no-renames --diff-filter=AM --name-only --format= -- '*zip' | while IFS= read -r l; do [ -f \"$l\" ] && { echo \"$l\"; break; }; done); echo \"Usando: $f\"; unzip -o \"$f\"; grep EBOOT_TITLE ProfeLite/Makefile"},
+{"name": "Compilar con PSPDEV", "run": "docker run --rm -v \"$PWD/ProfeLite\":/src -w /src pspdev/pspdev make"},
+{"name": "Guardar EBOOT", "uses": "actions/upload-artifact@v4", "with": {"name": "ProfeLite-EBOOT", "path": "ProfeLite/EBOOT.PBP"}}
+]}}
+}
